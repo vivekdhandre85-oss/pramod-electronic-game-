@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pramod Electronic - 5 Minute Offer Game</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --navy: #0a192f;
+      --blue: #0056b3;
+      --cyan: #00a8e8;
+      --green: #16a34a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+    .icon-btn {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .screen { display: none; width: 100%; max-width: 480px; }
+    .screen.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+    .hero-title { font-size: 1.55rem; font-weight: 800; color: var(--navy); text-align: center; margin-bottom: 8px; }
+    .hero-sub { font-size: 0.95rem; color: var(--muted); text-align: center; margin-bottom: 20px; line-height: 1.45; }
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+    .timer { color: #dc2626; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .tile {
+      aspect-ratio: 1;
+      background: #e2e8f0;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .tile.revealed { background: #eff6ff; border: 2px solid var(--cyan); }
+    .tile.matched { background: #dcfce7; border: 2px solid var(--green); }
+
+    .retail-card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 12px 32px rgba(10, 25, 47, 0.12);
+    }
+    .retail-topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .retail-badge {
+      background: var(--green);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .product-img-wrap {
+      background: #f8fafc;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #e2e8f0;
+      min-height: 190px;
+    }
+    .product-img-wrap img { max-width: 100%; max-height: 180px; object-fit: contain; border-radius: 8px; }
+    .product-body { padding: 18px; }
+    .product-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .product-cat { font-size: 0.75rem; font-weight: 700; color: var(--blue); text-transform: uppercase; }
+    .brand-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: #e0f2fe;
+      color: var(--navy);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .warranty-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .product-name { font-size: 1.25rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; line-height: 1.3; }
+    .price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .offer-price { font-size: 1.6rem; font-weight: 900; color: #0f172a; }
+    .mrp { font-size: 0.95rem; color: var(--muted); text-decoration: line-through; }
+    .save-pill { background: #dcfce7; color: #166534; font-size: 0.8rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+    .specs { margin: 12px 0 16px 18px; font-size: 0.88rem; color: #334155; line-height: 1.55; }
+    .coupon-box {
+      background: #f1f5f9;
+      border: 1.5px dashed var(--blue);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .coupon-code { font-family: monospace; font-size: 1.05rem; font-weight: 800; color: var(--navy); letter-spacing: 1px; }
+    .btn-sm {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-outline {
+      width: 100%;
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .modal h2 { font-size: 1.2rem; margin-bottom: 12px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 16px;
+    }
+    .prod-section { border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 12px; }
+    .prod-section h3 { font-size: 0.95rem; color: var(--blue); margin-bottom: 8px; }
+    .note { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="brand-badge">PE</span>
+      <span>Pramod Electronic</span>
+    </div>
+    <button class="icon-btn" onclick="openSettings()">⚙️ Settings / QR</button>
+  </header>
+
+  <main>
+    <section id="homeScreen" class="screen active">
+      <div class="card">
+        <div class="hero-title">खेलें और जीतें खास डिस्काउंट!</div>
+        <p class="hero-sub">
+          सिर्फ <strong>5 मिनट</strong> में आसान मैचिंग गेम पूरा करें और जीतें <strong>LED TV, वॉशिंग मशीन या फ्रिज</strong> पर सीधा डिस्काउंट कूपन।
+        </p>
+        <button class="btn-primary" onclick="startGame()">गेम शुरू करें ▶</button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <div class="card">
+        <div class="hud">
+          <span>जोड़े मिले: <strong id="scoreText">0</strong>/3</span>
+          <span class="timer">⏱ <span id="timerText">05:00</span></span>
+        </div>
+        <div class="grid" id="gameGrid"></div>
+        <p style="text-align:center; font-size:0.85rem; color:#64748b;">
+          एक जैसे 2 आइकन मिलाएं और अपना एक्सक्लूसिव ऑफर अनलॉक करें!
+        </p>
+      </div>
+    </section>
+
+    <section id="offerScreen" class="screen">
+      <div class="retail-card">
+        <div class="retail-topbar">
+          <div class="brand" style="font-size:1rem;">
+            <span class="brand-badge">PE</span>
+            <span>Pramod Electronic</span>
+          </div>
+          <span class="retail-badge">Unlocked</span>
+        </div>
+        <div class="product-img-wrap">
+          <img id="offerImg" src="" alt="Offer Product" />
+        </div>
+        <div class="product-body">
+          <div class="product-meta">
+            <span class="product-cat" id="offerCat"></span>
+            <span class="brand-tag" id="offerBrand"></span>
+            <span class="warranty-tag" id="offerWarranty"></span>
+          </div>
+          <div class="product-name" id="offerName"></div>
+          <div class="price-row">
+            <span class="offer-price" id="offerPrice"></span>
+            <span class="mrp" id="offerMrp"></span>
+            <span class="save-pill" id="offerSave"></span>
+          </div>
+          <ul class="specs" id="offerSpecs"></ul>
+          <div class="coupon-box">
+            <div>
+              <div style="font-size:0.7rem; color:#64748b; font-weight:700;">COUPON CODE</div>
+              <div class="coupon-code" id="offerCoupon"></div>
+            </div>
+            <button class="btn-sm" onclick="copyCoupon()">Copy</button>
+          </div>
+          <button class="btn-primary" onclick="restartGame()">अगला ग्राहक (Next Offer)</button>
+          <button class="btn-outline" onclick="openSettings()">QR कोड / ऑफर्स एडिट करें</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="settingsModal" class="modal-bg">
+    <div class="modal">
+      <h2>
+        <span>Shop Settings & QR Code</span>
+        <button class="btn-sm" onclick="closeSettings()" style="background:#64748b;">✕</button>
+      </h2>
+
+      <div class="field">
+        <label>Live Hosting URL (QR स्कैन के लिए)</label>
+        <input type="text" id="qrUrlInput" placeholder="https://your-site.netlify.app/?autoplay=1" />
+        <button class="btn-sm" style="margin-top:6px;" onclick="generateQR()">QR अपडेट करें</button>
+      </div>
+
+      <div class="qr-box">
+        <div id="qrcode"></div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-sm" onclick="downloadQR()">QR Download</button>
+          <button class="btn-sm" style="background:#0056b3;" onclick="window.print()">Print QR</button>
+        </div>
+      </div>
+
+      <div id="productsEditor"></div>
+
+      <button class="btn-primary" style="margin-top:14px;" onclick="saveSettings()">Save Settings</button>
+    </div>
+  </div>
+
+  <script>
+    const defaultProducts = [
+      {
+        id: 'led',
+        cat: 'Smart LED TV',
+        brand: 'Samsung',
+        warranty: '2 Years Onsite Warranty',
+        name: '43" 4K Ultra HD Smart LED TV',
+        mrp: 39990,
+        price: 26990,
+        coupon: 'PRAMODLED25',
+        img: 'https://placehold.co/400x260/0a192f/ffffff?text=43%22+4K+LED+TV',
+        specs: '4K Ultra HD Display, Dolby Audio, Smart OS, Free Installation'
+      },
+      {
+        id: 'wm',
+        cat: 'Washing Machine',
+        brand: 'LG',
+        warranty: '2 Years Comprehensive + 10 Yr Motor',
+        name: '7 Kg Fully Automatic Top Load',
+        mrp: 24500,
+        price: 16990,
+        coupon: 'PRAMODWM15',
+        img: 'https://placehold.co/400x260/0056b3/ffffff?text=Washing+Machine',
+        specs: '7 Kg Capacity, Inverter Motor, Quick Wash, 5-Star Rating'
+      },
+      {
+        id: 'fridge',
+        cat: 'Refrigerator',
+        brand: 'Whirlpool',
+        warranty: '1 Year Product + 10 Yr Compressor',
+        name: '260L Double Door Frost Free Fridge',
+        mrp: 31990,
+        price: 23490,
+        coupon: 'PRAMODFRZ20',
+        img: 'https://placehold.co/400x260/16a34a/ffffff?text=Double+Door+Fridge',
+        specs: '260 Litres, Frost Free Cooling, Convertible Mode'
+      }
+    ];
+
+    function getProducts() {
+      const saved = localStorage.getItem('pe_products_v2');
+      return saved ? JSON.parse(saved) : defaultProducts;
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    const icons = ['📺', '🧺', '❄️', '📺', '🧺', '❄️'];
+    let flipped = [], matched = 0, timerInterval = null, timeLeft = 300;
+
+    function startGame() {
+      matched = 0; flipped = []; timeLeft = 300;
+      document.getElementById('scoreText').textContent = '0';
+      document.getElementById('timerText').textContent = '05:00';
+      showScreen('gameScreen');
+
+      const tiles = [...icons].sort(() => Math.random() - 0.5);
+      const grid = document.getElementById('gameGrid');
+      grid.innerHTML = '';
+
+      tiles.forEach((icon) => {
+        const div = document.createElement('div');
+        div.className = 'tile';
+        div.textContent = '❓';
+        div.onclick = () => flipTile(div, icon);
+        grid.appendChild(div);
+      });
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+        const s = String(timeLeft % 60).padStart(2, '0');
+        document.getElementById('timerText').textContent = `${m}:${s}`;
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('समय समाप्त! फिर से प्रयास करें।');
+          startGame();
+        }
+      }, 1000);
+    }
+
+    function flipTile(el, icon) {
+      if (flipped.length === 2 || el.classList.contains('revealed') || el.classList.contains('matched')) return;
+      el.classList.add('revealed');
+      el.textContent = icon;
+      flipped.push({ el, icon });
+
+      if (flipped.length === 2) {
+        const [a, b] = flipped;
+        if (a.icon === b.icon) {
+          a.el.classList.add('matched');
+          b.el.classList.add('matched');
+          matched++;
+          document.getElementById('scoreText').textContent = matched;
+          flipped = [];
+          if (matched === 3) {
+            clearInterval(timerInterval);
+            setTimeout(showNextOffer, 500);
+          }
+        } else {
+          setTimeout(() => {
+            a.el.classList.remove('revealed');
+            b.el.classList.remove('revealed');
+            a.el.textContent = '❓';
+            b.el.textContent = '❓';
+            flipped = [];
+          }, 600);
+        }
+      }
+    }
+
+    function showNextOffer() {
+      const products = getProducts();
+      let idx = parseInt(localStorage.getItem('pe_cycle_index') || '0', 10);
+      if (isNaN(idx) || idx >= products.length) idx = 0;
+
+      const p = products[idx];
+      localStorage.setItem('pe_cycle_index', (idx + 1) % products.length);
+
+      document.getElementById('offerImg').src = p.img;
+      document.getElementById('offerCat').textContent = p.cat;
+      document.getElementById('offerBrand').textContent = p.brand || 'Brand';
+      document.getElementById('offerWarranty').textContent = p.warranty || 'Warranty';
+      document.getElementById('offerName').textContent = p.name;
+      document.getElementById('offerPrice').textContent = '₹' + Number(p.price).toLocaleString('en-IN');
+      document.getElementById('offerMrp').textContent = 'MRP ₹' + Number(p.mrp).toLocaleString('en-IN');
+      const save = Number(p.mrp) - Number(p.price);
+      document.getElementById('offerSave').textContent = `Save ₹${save.toLocaleString('en-IN')}`;
+      document.getElementById('offerCoupon').textContent = p.coupon;
+
+      const specsUl = document.getElementById('offerSpecs');
+      specsUl.innerHTML = '';
+      (p.specs || '').split(',').forEach(s => {
+        if (s.trim()) {
+          const li = document.createElement('li');
+          li.textContent = s.trim();
+          specsUl.appendChild(li);
+        }
+      });
+
+      showScreen('offerScreen');
+    }
+
+    function restartGame() { startGame(); }
+
+    function copyCoupon() {
+      const code = document.getElementById('offerCoupon').textContent;
+      navigator.clipboard.writeText(code).then(() => alert('Coupon copied: ' + code));
+    }
+
+    let tempUploads = {};
+
+    function openSettings() {
+      tempUploads = {};
+      const savedUrl = localStorage.getItem('pe_qr_url') || (window.location.href.split('?')[0] + '?autoplay=1');
+      document.getElementById('qrUrlInput').value = savedUrl;
+      generateQR();
+
+      const editor = document.getElementById('productsEditor');
+      const products = getProducts();
+      editor.innerHTML = '';
+
+      products.forEach((p, i) => {
+        editor.innerHTML += `
+          <div class="prod-section">
+            <h3>${i + 1}. ${p.cat}</h3>
+            <div class="field"><label>कंपनी / ब्रांड (Company)</label><input id="p_brand_${i}" value="${p.brand || ''}" placeholder="e.g. Samsung, LG, Sony" /></div>
+            <div class="field"><label>मॉडल / प्रोडक्ट नाम</label><input id="p_name_${i}" value="${p.name}" /></div>
+            <div class="field"><label>वारंटी (Warranty)</label><input id="p_warranty_${i}" value="${p.warranty || ''}" placeholder="e.g. 2 Years Onsite Warranty" /></div>
+            <div class="field"><label>MRP (₹)</label><input type="number" id="p_mrp_${i}" value="${p.mrp}" /></div>
+            <div class="field"><label>Offer Price (₹)</label><input type="number" id="p_price_${i}" value="${p.price}" /></div>
+            <div class="field"><label>Coupon Code</label><input id="p_coupon_${i}" value="${p.coupon}" /></div>
+            <div class="field"><label>Specs (कॉमा से अलग करें)</label><input id="p_specs_${i}" value="${p.specs || ''}" /></div>
+            <div class="field">
+              <label>Photo URL</label>
+              <input id="p_img_${i}" value="${p.img}" />
+            </div>
+            <div class="field">
+              <label>या फ़ोन से फोटो अपलोड करें (इस डिवाइस के लिए)</label>
+              <input type="file" accept="image/*" onchange="handleFileUpload(event, ${i})" />
+              <div class="note">सभी ग्राहकों के फ़ोन में वही फोटो दिखाने के लिए फोटो को Netlify/GitHub पर रखकर URL डालें।</div>
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById('settingsModal').classList.add('open');
+    }
+
+    function handleFileUpload(event, index) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        tempUploads[index] = reader.result;
+        document.getElementById(`p_img_${index}`).value = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
+
+    function saveSettings() {
+      const products = getProducts();
+      products.forEach((p, i) => {
+        p.brand = document.getElementById(`p_brand_${i}`).value.trim();
+        p.name = document.getElementById(`p_name_${i}`).value.trim();
+        p.warranty = document.getElementById(`p_warranty_${i}`).value.trim();
+        p.mrp = Number(document.getElementById(`p_mrp_${i}`).value);
+        p.price = Number(document.getElementById(`p_price_${i}`).value);
+        p.coupon = document.getElementById(`p_coupon_${i}`).value.trim();
+        p.specs = document.getElementById(`p_specs_${i}`).value.trim();
+        p.img = tempUploads[i] || document.getElementById(`p_img_${i}`).value.trim();
+      });
+      localStorage.setItem('pe_products_v2', JSON.stringify(products));
+      localStorage.setItem('pe_qr_url', document.getElementById('qrUrlInput').value.trim());
+      alert('Settings saved!');
+      closeSettings();
+    }
+
+    function generateQR() {
+      const url = document.getElementById('qrUrlInput').value.trim() || window.location.href;
+      const box = document.getElementById('qrcode');
+      box.innerHTML = '';
+      new QRCode(box, { text: url, width: 160, height: 160 });
+    }
+
+    function downloadQR() {
+      const canvas = document.querySelector('#qrcode canvas');
+      if (!canvas) return alert('QR code generate karein pehle.');
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = 'pramod-electronic-qr.png';
+      a.click();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('autoplay') === '1') startGame();
+    });
+  </script>
+</body>
+</html>
