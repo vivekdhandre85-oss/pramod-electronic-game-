@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Pramod Electronic - 3 Level Offer Game</title>
+  <title>Pramod Electronic - Sky Offer Challenge</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
@@ -13,9 +13,9 @@
       --green: #16a34a;
       --amber: #d97706;
       --red: #dc2626;
-      --bg: #f1f5f9;
+      --bg: #eef4fb;
       --card: #ffffff;
-      --text: #1e293b;
+      --text: #0f172a;
       --muted: #64748b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
@@ -24,7 +24,7 @@
     header {
       background: var(--navy);
       color: #fff;
-      padding: 12px 18px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -32,59 +32,64 @@
       top: 0;
       z-index: 50;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; }
-    .brand-badge { background: linear-gradient(135deg, var(--cyan), var(--blue)); padding: 4px 9px; border-radius: 6px; font-size: 0.85rem; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; }
+    .brand-badge { background: linear-gradient(135deg, var(--cyan), var(--blue)); padding: 4px 8px; border-radius: 6px; font-size: 0.82rem; }
     .icon-btn {
       background: rgba(255,255,255,0.14);
       border: 1px solid rgba(255,255,255,0.22);
       color: #fff;
       padding: 7px 12px;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .screen { display: none; width: 100%; max-width: 495px; }
-    .screen.active { display: block; animation: fadeIn 0.25s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .screen { display: none; width: 100%; max-width: 520px; }
+    .screen.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
       background: var(--card);
       border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
       border: 1px solid #e2e8f0;
     }
-    .hero-title { font-size: 1.5rem; font-weight: 800; color: var(--navy); text-align: center; margin-bottom: 8px; }
-    .hero-sub { font-size: 0.92rem; color: var(--muted); text-align: center; margin-bottom: 16px; line-height: 1.45; }
+    .hero-title { font-size: 1.45rem; font-weight: 800; color: var(--navy); text-align: center; margin-bottom: 6px; }
+    .hero-sub { font-size: 0.9rem; color: var(--muted); text-align: center; margin-bottom: 12px; line-height: 1.45; }
 
-    .level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-    .level-btn {
+    .mode-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .mode-bar.top { margin-bottom: 10px; }
+    .mode-bar.bottom { margin-top: 10px; }
+    .mode-btn {
       border: 2px solid #cbd5e1;
       background: #f8fafc;
-      border-radius: 12px;
-      padding: 10px 6px;
+      border-radius: 10px;
+      padding: 8px 6px;
       cursor: pointer;
       text-align: center;
-      transition: 0.15s;
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--navy);
     }
-    .level-btn strong { display: block; font-size: 0.95rem; color: var(--navy); }
-    .level-btn span { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
-    .level-btn.active[data-level="low"] { border-color: var(--green); background: #dcfce7; }
-    .level-btn.active[data-level="medium"] { border-color: var(--amber); background: #fef3c7; }
-    .level-btn.active[data-level="hard"] { border-color: var(--red); background: #fee2e2; }
+    .mode-btn span { display: block; font-size: 0.68rem; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .mode-btn.active[data-mode="low"] { border-color: var(--green); background: #dcfce7; }
+    .mode-btn.active[data-mode="medium"] { border-color: var(--amber); background: #fef3c7; }
+    .mode-btn.active[data-mode="hard"] { border-color: var(--red); background: #fee2e2; }
 
     .btn-primary {
       width: 100%;
       background: linear-gradient(135deg, var(--blue), var(--cyan));
       color: #fff;
       border: none;
-      padding: 14px;
+      padding: 13px;
       border-radius: 12px;
-      font-size: 1.05rem;
-      font-weight: 700;
+      font-size: 1rem;
+      font-weight: 800;
       cursor: pointer;
+      margin-top: 10px;
     }
 
     .hud {
@@ -94,38 +99,41 @@
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
     }
     .timer { color: var(--red); }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
-    .tile {
-      aspect-ratio: 1;
-      background: #e2e8f0;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      cursor: pointer;
-      user-select: none;
+
+    .sky-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #cbd5e1;
+      background: #0b1f3a;
+      touch-action: none;
     }
-    .tile.revealed { background: #eff6ff; border: 2px solid var(--cyan); }
-    .tile.matched { background: #dcfce7; border: 2px solid var(--green); }
+    canvas#skyCanvas { display: block; width: 100%; height: 340px; }
+    .sky-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+      font-weight: 600;
+    }
 
     .retail-card {
       background: #fff;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid #cbd5e1;
-      box-shadow: 0 12px 32px rgba(10, 25, 47, 0.12);
+      box-shadow: 0 12px 30px rgba(10, 25, 47, 0.12);
     }
     .retail-topbar {
       background: var(--navy);
       color: #fff;
-      padding: 14px 18px;
+      padding: 13px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -141,27 +149,27 @@
     }
     .product-img-wrap {
       background: #f8fafc;
-      padding: 18px;
+      padding: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       border-bottom: 1px solid #e2e8f0;
-      min-height: 195px;
+      min-height: 185px;
     }
-    .product-img-wrap img { max-width: 100%; max-height: 185px; object-fit: contain; border-radius: 8px; }
-    .product-body { padding: 18px; }
+    .product-img-wrap img { max-width: 100%; max-height: 175px; object-fit: contain; border-radius: 8px; }
+    .product-body { padding: 16px; }
     .product-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
-    .product-cat { font-size: 0.74rem; font-weight: 700; color: var(--blue); text-transform: uppercase; }
-    .tag { font-size: 0.74rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .product-cat { font-size: 0.72rem; font-weight: 800; color: var(--blue); text-transform: uppercase; }
+    .tag { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
     .brand-tag { background: #e0f2fe; color: var(--navy); }
     .screen-tag { background: #dbeafe; color: #1d4ed8; }
     .warranty-tag { background: #fef3c7; color: #92400e; }
-    .product-name { font-size: 1.22rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; line-height: 1.3; }
-    .price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    .offer-price { font-size: 1.55rem; font-weight: 900; color: #0f172a; }
-    .mrp { font-size: 0.92rem; color: var(--muted); text-decoration: line-through; }
-    .save-pill { background: #dcfce7; color: #166534; font-size: 0.8rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
-    .specs { margin: 10px 0 14px 18px; font-size: 0.88rem; color: #334155; line-height: 1.55; }
+    .product-name { font-size: 1.18rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; line-height: 1.3; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .offer-price { font-size: 1.5rem; font-weight: 900; color: #0f172a; }
+    .mrp { font-size: 0.9rem; color: var(--muted); text-decoration: line-through; }
+    .save-pill { background: #dcfce7; color: #166534; font-size: 0.78rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+    .specs { margin: 8px 0 12px 18px; font-size: 0.86rem; color: #334155; line-height: 1.5; }
     .coupon-box {
       background: #f1f5f9;
       border: 1.5px dashed var(--blue);
@@ -170,16 +178,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .coupon-code { font-family: monospace; font-size: 1.05rem; font-weight: 800; color: var(--navy); letter-spacing: 1px; }
-    .btn-sm { background: var(--navy); color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .coupon-code { font-family: monospace; font-size: 1.02rem; font-weight: 800; color: var(--navy); letter-spacing: 1px; }
+    .btn-sm { background: var(--navy); color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .btn-danger { background: var(--red); color: #fff; border: none; padding: 5px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
     .btn-outline {
       width: 100%;
       background: #fff;
       color: var(--navy);
       border: 1.5px solid var(--navy);
-      padding: 11px;
+      padding: 10px;
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
@@ -200,29 +209,66 @@
     .modal {
       background: #fff;
       width: 100%;
-      max-width: 540px;
-      max-height: 88vh;
+      max-width: 560px;
+      max-height: 90vh;
       overflow-y: auto;
       border-radius: 16px;
       padding: 20px;
     }
-    .modal h2 { font-size: 1.15rem; margin-bottom: 12px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; }
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; color: #334155; }
-    .field input, .field select {
+    .modal h2 { font-size: 1.12rem; margin-bottom: 12px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; }
+    .field { margin-bottom: 8px; }
+    .field label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 3px; color: #334155; }
+    .field input {
       width: 100%;
-      padding: 8px 10px;
+      padding: 7px 10px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       background: #fff;
     }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .qr-box { display: flex; flex-direction: column; align-items: center; gap: 10px; background: #f8fafc; padding: 14px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 14px; }
-    .prod-section { border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 12px; }
-    .prod-section h3 { font-size: 0.92rem; color: var(--blue); margin-bottom: 8px; }
-    .price-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .tier-map-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
-    .tier-map-box h3 { font-size: 0.92rem; color: var(--navy); margin-bottom: 8px; }
+
+    .pool-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .pool-tab {
+      padding: 8px 6px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: var(--navy);
+    }
+    .pool-tab.active[data-pool="low"] { border-color: var(--green); background: #dcfce7; }
+    .pool-tab.active[data-pool="medium"] { border-color: var(--amber); background: #fef3c7; }
+    .pool-tab.active[data-pool="hard"] { border-color: var(--red); background: #fee2e2; }
+
+    .prod-card-edit {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .prod-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .prod-card-head h3 { font-size: 0.88rem; color: var(--blue); }
+    .add-btn {
+      width: 100%;
+      background: #eff6ff;
+      color: var(--blue);
+      border: 1.5px dashed var(--blue);
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
   </style>
 </head>
 <body>
@@ -232,47 +278,57 @@
       <span class="brand-badge">PE</span>
       <span>Pramod Electronic</span>
     </div>
-    <button class="icon-btn" onclick="requestOwnerAccess()">🔒 Owner</button>
+    <button class="icon-btn" onclick="requestOwnerAccess()">Owner Lock</button>
   </header>
 
   <main>
     <section id="homeScreen" class="screen active">
       <div class="card">
-        <div class="hero-title">लेवल चुनें और डिस्काउंट जीतें!</div>
+        <div class="hero-title">Sky Offer Challenge</div>
         <p class="hero-sub">
-          टास्क एक ही है — <strong>6 टाइल मैचिंग</strong>। हर लेवल में आपकी तय की हुई कीमत और चुना हुआ स्क्रीन/प्रोडक्ट दिखेगा।
+          Fly the jet, collect <strong>Gold Coins (+10)</strong> &amp; <strong>Bonus Rings (+20)</strong>, and dodge storm clouds to unlock a random deal from your chosen level.
         </p>
 
-        <div class="level-grid">
-          <button class="level-btn active" data-level="low" onclick="selectLevel('low')">
-            <strong>Low</strong>
-            <span>5:00 • कम कटौती</span>
-          </button>
-          <button class="level-btn" data-level="medium" onclick="selectLevel('medium')">
-            <strong>Medium</strong>
-            <span>3:30 • मीडियम</span>
-          </button>
-          <button class="level-btn" data-level="hard" onclick="selectLevel('hard')">
-            <strong>Hard</strong>
-            <span>2:00 • बड़ी कटौती</span>
-          </button>
+        <div class="mode-bar top">
+          <button class="mode-btn active" data-mode="low" onclick="setMode('low')">LOW<span>Small Items</span></button>
+          <button class="mode-btn" data-mode="medium" onclick="setMode('medium')">MEDIUM<span>Mid Items</span></button>
+          <button class="mode-btn" data-mode="hard" onclick="setMode('hard')">HIGH<span>Big Items</span></button>
         </div>
 
-        <button class="btn-primary" onclick="startGame()">गेम शुरू करें ▶</button>
+        <button class="btn-primary" onclick="startGame()">Launch Flight</button>
+
+        <div class="mode-bar bottom">
+          <button class="mode-btn active" data-mode="low" onclick="setMode('low')">LOW<span>Target: 80</span></button>
+          <button class="mode-btn" data-mode="medium" onclick="setMode('medium')">MEDIUM<span>Target: 120</span></button>
+          <button class="mode-btn" data-mode="hard" onclick="setMode('hard')">HIGH<span>Target: 160</span></button>
+        </div>
       </div>
     </section>
 
     <section id="gameScreen" class="screen">
       <div class="card">
-        <div class="hud">
-          <span id="levelBadge">Level: LOW</span>
-          <span>जोड़े: <strong id="scoreText">0</strong>/3</span>
-          <span class="timer">⏱ <span id="timerText">05:00</span></span>
+        <div class="mode-bar top">
+          <button class="mode-btn active" data-mode="low" onclick="setMode('low', true)">LOW<span>Small Items</span></button>
+          <button class="mode-btn" data-mode="medium" onclick="setMode('medium', true)">MEDIUM<span>Mid Items</span></button>
+          <button class="mode-btn" data-mode="hard" onclick="setMode('hard', true)">HIGH<span>Big Items</span></button>
         </div>
-        <div class="grid" id="gameGrid"></div>
-        <p style="text-align:center; font-size:0.84rem; color:#64748b;">
-          एक जैसे 2 आइकन मिलाएं और अपना ऑफर अनलॉक करें!
-        </p>
+
+        <div class="hud">
+          <span id="modeLabel">LOW</span>
+          <span>Score: <strong id="scoreText">0</strong>/<span id="targetText">80</span></span>
+          <span class="timer"><span id="timerText">00:35</span></span>
+        </div>
+
+        <div class="sky-wrap">
+          <canvas id="skyCanvas" width="480" height="340"></canvas>
+        </div>
+        <div class="sky-hint">Drag / Touch / Mouse or use Arrow keys to steer</div>
+
+        <div class="mode-bar bottom">
+          <button class="mode-btn active" data-mode="low" onclick="setMode('low', true)">LOW<span>Target: 80</span></button>
+          <button class="mode-btn" data-mode="medium" onclick="setMode('medium', true)">MEDIUM<span>Target: 120</span></button>
+          <button class="mode-btn" data-mode="hard" onclick="setMode('hard', true)">HIGH<span>Target: 160</span></button>
+        </div>
       </div>
     </section>
 
@@ -283,7 +339,7 @@
             <span class="brand-badge">PE</span>
             <span>Pramod Electronic</span>
           </div>
-          <span class="retail-badge" id="offerLevelBadge">LOW</span>
+          <span class="retail-badge" id="offerModeBadge">LOW</span>
         </div>
         <div class="product-img-wrap">
           <img id="offerImg" src="" alt="Offer Product" />
@@ -309,8 +365,8 @@
             </div>
             <button class="btn-sm" onclick="copyCoupon()">Copy</button>
           </div>
-          <button class="btn-primary" onclick="restartGame()">अगला ग्राहक (Next Offer)</button>
-          <button class="btn-outline" onclick="showScreen('homeScreen')">लेवल बदलें (Low / Medium / Hard)</button>
+          <button class="btn-primary" onclick="restartGame()">Fly Again</button>
+          <button class="btn-outline" onclick="showScreen('homeScreen')">Change Mode</button>
         </div>
       </div>
     </section>
@@ -319,133 +375,166 @@
   <div id="settingsModal" class="modal-bg">
     <div class="modal">
       <h2>
-        <span>Owner Settings & QR Code</span>
-        <button class="btn-sm" onclick="closeSettings()" style="background:#64748b;">✕</button>
+        <span>Owner Settings &amp; Product Pools</span>
+        <button class="btn-sm" onclick="closeSettings()" style="background:#64748b;">X</button>
       </h2>
 
       <div class="field">
         <label>Owner PIN</label>
-        <input type="password" id="ownerPinInput" placeholder="4+ अंकों का PIN" />
-      </div>
-
-      <div class="tier-map-box">
-        <h3>हर लेवल के लिए स्क्रीन / प्रोडक्ट चुनें</h3>
-        <div class="field">
-          <label>Low Level में कौन-सा प्रोडक्ट दिखे?</label>
-          <select id="map_low"></select>
-        </div>
-        <div class="field">
-          <label>Medium Level में कौन-सा प्रोडक्ट दिखे?</label>
-          <select id="map_medium"></select>
-        </div>
-        <div class="field">
-          <label>Hard (Higher) Level में कौन-सा प्रोडक्ट दिखे?</label>
-          <select id="map_hard"></select>
-        </div>
+        <input type="password" id="ownerPinInput" placeholder="4+ digits PIN" />
       </div>
 
       <div class="field">
-        <label>Customer QR URL</label>
+        <label>Customer QR URL (no ?level=low lock)</label>
         <input type="text" id="qrUrlInput" placeholder="https://vivekdhandre85-oss.github.io/pramod-electronic-game-/?autoplay=1" />
-        <button class="btn-sm" style="margin-top:6px;" onclick="generateQR()">QR अपडेट करें</button>
+        <button class="btn-sm" style="margin-top:6px;" onclick="generateQR()">Update QR</button>
       </div>
 
       <div class="qr-box">
         <div id="qrcode"></div>
         <div style="display:flex; gap:8px;">
-          <button class="btn-sm" onclick="downloadQR()">QR Download</button>
+          <button class="btn-sm" onclick="downloadQR()">Download QR</button>
           <button class="btn-sm" style="background:#0056b3;" onclick="window.print()">Print QR</button>
         </div>
       </div>
 
-      <div id="productsEditor"></div>
+      <div style="font-size:0.85rem; font-weight:800; color:var(--navy); margin-bottom:8px;">
+        Manage Products by Level (Randomly Shown on Win)
+      </div>
 
-      <button class="btn-primary" style="margin-top:14px;" onclick="saveSettings()">Save Settings</button>
+      <div class="pool-tabs">
+        <button class="pool-tab active" data-pool="low" onclick="switchPoolTab('low')">LOW (Small)</button>
+        <button class="pool-tab" data-pool="medium" onclick="switchPoolTab('medium')">MEDIUM (Mid)</button>
+        <button class="pool-tab" data-pool="hard" onclick="switchPoolTab('hard')">HIGH (Big)</button>
+      </div>
+
+      <div id="poolEditor"></div>
+      <button class="add-btn" onclick="addProductToCurrentPool()">+ Add New Product to This Level</button>
+
+      <button class="btn-primary" onclick="saveSettings()">Save All Settings</button>
     </div>
   </div>
 
   <script>
     const DEFAULT_PIN = '2026';
-    const LEVEL_CONFIG = {
-      low:    { label: 'LOW',    seconds: 300 },
-      medium: { label: 'MEDIUM', seconds: 210 },
-      hard:   { label: 'HARD',   seconds: 120 }
+    const MODE_CONFIG = {
+      low:    { label: 'LOW',    seconds: 35, target: 80,  speed: 3.1, hazardRate: 0.022 },
+      medium: { label: 'MEDIUM', seconds: 32, target: 120, speed: 4.0, hazardRate: 0.032 },
+      hard:   { label: 'HIGH',   seconds: 30, target: 160, speed: 5.0, hazardRate: 0.044 }
     };
 
-    const defaultProducts = [
-      {
-        id: 'led',
-        cat: 'Smart LED TV',
-        brand: 'Samsung',
-        screen: '43" 4K UHD Screen',
-        warranty: '2 Years Onsite Warranty',
-        name: '43" 4K Ultra HD Smart LED TV',
-        mrp: 39990,
-        priceLow: 38990,
-        priceMed: 34990,
-        priceHard: 26990,
-        coupon: 'PRAMODLED',
-        img: 'https://placehold.co/400x260/0a192f/ffffff?text=43%22+4K+LED+TV',
-        specs: '4K Ultra HD Display, Dolby Audio, Smart OS, Free Installation'
-      },
-      {
-        id: 'wm',
-        cat: 'Washing Machine',
-        brand: 'LG',
-        screen: '7 Kg Drum',
-        warranty: '2 Years Comprehensive + 10 Yr Motor',
-        name: '7 Kg Fully Automatic Top Load',
-        mrp: 24500,
-        priceLow: 23700,
-        priceMed: 20990,
-        priceHard: 16990,
-        coupon: 'PRAMODWM',
-        img: 'https://placehold.co/400x260/0056b3/ffffff?text=Washing+Machine',
-        specs: '7 Kg Capacity, Inverter Motor, Quick Wash, 5-Star Rating'
-      },
-      {
-        id: 'fridge',
-        cat: 'Refrigerator',
-        brand: 'Whirlpool',
-        screen: '260L Frost Free',
-        warranty: '1 Year Product + 10 Yr Compressor',
-        name: '260L Double Door Frost Free Fridge',
-        mrp: 31990,
-        priceLow: 31190,
-        priceMed: 27990,
-        priceHard: 23490,
-        coupon: 'PRAMODFRZ',
-        img: 'https://placehold.co/400x260/16a34a/ffffff?text=Double+Door+Fridge',
-        specs: '260 Litres, Frost Free Cooling, Convertible Mode'
+    const defaultPools = {
+      low: [
+        {
+          cat: 'Small Appliance',
+          brand: 'Philips',
+          screen: '1000W',
+          warranty: '2 Years Warranty',
+          name: 'Dry Iron GC181',
+          mrp: 1295,
+          price: 899,
+          coupon: 'PEIRON10',
+          img: 'https://placehold.co/400x260/16a34a/ffffff?text=Dry+Iron',
+          specs: 'Non-stick soleplate, Lightweight, Quick heating'
+        },
+        {
+          cat: 'Kitchen',
+          brand: 'Bajaj',
+          screen: '500W',
+          warranty: '2 Years Warranty',
+          name: 'Mixer Grinder 3 Jars',
+          mrp: 3299,
+          price: 2299,
+          coupon: 'PEMIX15',
+          img: 'https://placehold.co/400x260/16a34a/ffffff?text=Mixer+Grinder',
+          specs: '3 Stainless steel jars, Overload protector'
+        }
+      ],
+      medium: [
+        {
+          cat: 'Home Appliance',
+          brand: 'LG',
+          screen: '20L Solo',
+          warranty: '1 Year Warranty',
+          name: '20L Solo Microwave Oven',
+          mrp: 9490,
+          price: 6990,
+          coupon: 'PEMICRO20',
+          img: 'https://placehold.co/400x260/d97706/ffffff?text=Microwave+Oven',
+          specs: '20L capacity, Auto cook menu, Anti-bacterial cavity'
+        },
+        {
+          cat: 'Washing Machine',
+          brand: 'Samsung',
+          screen: '7 Kg Semi',
+          warranty: '2 Years Comprehensive',
+          name: '7 Kg Semi Automatic Washer',
+          mrp: 15500,
+          price: 11490,
+          coupon: 'PEWM18',
+          img: 'https://placehold.co/400x260/0056b3/ffffff?text=7Kg+Washer',
+          specs: 'Air Turbo Drying, Magic Filter, 5-Star rating'
+        }
+      ],
+      hard: [
+        {
+          cat: 'Smart LED TV',
+          brand: 'Samsung',
+          screen: '43" 4K UHD',
+          warranty: '2 Years Onsite Warranty',
+          name: '43" 4K Ultra HD Smart LED TV',
+          mrp: 39990,
+          price: 26990,
+          coupon: 'PRAMODLED25',
+          img: 'https://placehold.co/400x260/0a192f/ffffff?text=43%22+4K+LED+TV',
+          specs: '4K Ultra HD Display, Dolby Audio, Smart OS, Free Installation'
+        },
+        {
+          cat: 'Refrigerator',
+          brand: 'Whirlpool',
+          screen: '260L Frost Free',
+          warranty: '1 Yr Product + 10 Yr Compressor',
+          name: '260L Double Door Fridge',
+          mrp: 31990,
+          price: 23490,
+          coupon: 'PRAMODFRZ20',
+          img: 'https://placehold.co/400x260/0a192f/ffffff?text=260L+Fridge',
+          specs: '260 Litres, Frost Free Cooling, Convertible Mode'
+        }
+      ]
+    };
+
+    let currentMode = 'low';
+    let activePoolTab = 'low';
+    let draftPools = null;
+
+    function getPools() {
+      const saved = localStorage.getItem('pe_level_pools_v1');
+      if (saved) return JSON.parse(saved);
+      return JSON.parse(JSON.stringify(defaultPools));
+    }
+
+    function setMode(mode, restartIfPlaying = false) {
+      if (!MODE_CONFIG[mode]) mode = 'low';
+      currentMode = mode;
+      const cfg = MODE_CONFIG[mode];
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+      });
+      document.getElementById('modeLabel').textContent = cfg.label;
+      document.getElementById('targetText').textContent = cfg.target;
+      if (restartIfPlaying && document.getElementById('gameScreen').classList.contains('active')) {
+        startGame();
       }
-    ];
-
-    const defaultLevelMap = { low: 'auto', medium: 'auto', hard: 'led' };
-
-    let currentLevel = 'low';
-
-    function selectLevel(lvl) {
-      currentLevel = lvl;
-      document.querySelectorAll('.level-btn').forEach(b => b.classList.toggle('active', b.dataset.level === lvl));
     }
 
     function getPin() { return localStorage.getItem('pe_owner_pin') || DEFAULT_PIN; }
 
     function requestOwnerAccess() {
-      const entered = prompt('Owner PIN दर्ज करें:');
+      const entered = prompt('Enter Owner PIN:');
       if (entered === null) return;
       if (entered.trim() === getPin()) openSettings();
-      else alert('गलत PIN! सिर्फ दुकान के मालिक सेटिंग्स बदल सकते हैं।');
-    }
-
-    function getProducts() {
-      const saved = localStorage.getItem('pe_products_v4');
-      return saved ? JSON.parse(saved) : defaultProducts;
-    }
-
-    function getLevelMap() {
-      const saved = localStorage.getItem('pe_level_map_v1');
-      return saved ? JSON.parse(saved) : defaultLevelMap;
+      else alert('Invalid PIN.');
     }
 
     function showScreen(id) {
@@ -453,112 +542,192 @@
       document.getElementById(id).classList.add('active');
     }
 
-    const icons = ['📺', '🧺', '❄️', '📺', '🧺', '❄️'];
-    let flipped = [], matched = 0, timerInterval = null, timeLeft = 300;
+    const canvas = document.getElementById('skyCanvas');
+    const ctx = canvas.getContext('2d');
+    let rafId = null, timerId = null, gameActive = false;
+    let score = 0, timeLeft = 35, flashTimer = 0;
+    let plane = { x: 80, y: 170, targetY: 170 };
+    let items = [], clouds = [];
+    const keys = {};
+
+    window.addEventListener('keydown', e => { keys[e.key] = true; });
+    window.addEventListener('keyup', e => { keys[e.key] = false; });
+
+    function pointerY(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return ((clientY - rect.top) / rect.height) * canvas.height;
+    }
+    canvas.addEventListener('pointermove', e => { if (gameActive) plane.targetY = pointerY(e); });
+    canvas.addEventListener('pointerdown', e => { if (gameActive) plane.targetY = pointerY(e); });
+    canvas.addEventListener('touchmove', e => { if (gameActive) { e.preventDefault(); plane.targetY = pointerY(e); } }, { passive: false });
 
     function startGame() {
-      const cfg = LEVEL_CONFIG[currentLevel] || LEVEL_CONFIG.low;
-      matched = 0; flipped = []; timeLeft = cfg.seconds;
-      document.getElementById('levelBadge').textContent = `Level: ${cfg.label}`;
+      const cfg = MODE_CONFIG[currentMode] || MODE_CONFIG.low;
+      score = 0;
+      timeLeft = cfg.seconds;
+      flashTimer = 0;
+      gameActive = true;
+      plane = { x: 76, y: canvas.height / 2, targetY: canvas.height / 2 };
+      items = [];
+      clouds = Array.from({ length: 6 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 18 + Math.random() * 22,
+        s: 0.7 + Math.random() * 1.1
+      }));
+
+      document.getElementById('modeLabel').textContent = cfg.label;
       document.getElementById('scoreText').textContent = '0';
-      updateTimerText();
+      document.getElementById('targetText').textContent = cfg.target;
+      document.getElementById('timerText').textContent = `00:${String(timeLeft).padStart(2, '0')}`;
       showScreen('gameScreen');
 
-      const tiles = [...icons].sort(() => Math.random() - 0.5);
-      const grid = document.getElementById('gameGrid');
-      grid.innerHTML = '';
+      clearInterval(timerId);
+      cancelAnimationFrame(rafId);
 
-      tiles.forEach((icon) => {
-        const div = document.createElement('div');
-        div.className = 'tile';
-        div.textContent = '❓';
-        div.onclick = () => flipTile(div, icon);
-        grid.appendChild(div);
+      timerId = setInterval(() => {
+        if (!gameActive) return;
+        timeLeft--;
+        document.getElementById('timerText').textContent = `00:${String(Math.max(0, timeLeft)).padStart(2, '0')}`;
+        if (timeLeft <= 0) endFlight(score >= cfg.target);
+      }, 1000);
+
+      loop();
+    }
+
+    function spawnItem(cfg) {
+      const roll = Math.random();
+      let type = 'coin';
+      if (roll < cfg.hazardRate) type = 'storm';
+      else if (roll < cfg.hazardRate + 0.16) type = 'ring';
+      items.push({
+        type,
+        x: canvas.width + 24,
+        y: 34 + Math.random() * (canvas.height - 68),
+        r: type === 'storm' ? 18 : 13
+      });
+    }
+
+    function loop() {
+      if (!gameActive) return;
+      const cfg = MODE_CONFIG[currentMode] || MODE_CONFIG.low;
+
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0, '#091e3a');
+      grad.addColorStop(1, '#1d4ed8');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      clouds.forEach(c => {
+        c.x -= c.s;
+        if (c.x < -40) { c.x = canvas.width + 40; c.y = Math.random() * canvas.height; }
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.fill();
       });
 
-      clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        timeLeft--;
-        updateTimerText();
-        if (timeLeft <= 0) {
-          clearInterval(timerInterval);
-          alert('समय समाप्त! फिर से प्रयास करें।');
-          startGame();
-        }
-      }, 1000);
-    }
+      if (keys['ArrowUp'] || keys['w']) plane.targetY -= 6;
+      if (keys['ArrowDown'] || keys['s']) plane.targetY += 6;
+      plane.targetY = Math.max(24, Math.min(canvas.height - 24, plane.targetY));
+      plane.y += (plane.targetY - plane.y) * 0.18;
 
-    function updateTimerText() {
-      const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
-      const s = String(timeLeft % 60).padStart(2, '0');
-      document.getElementById('timerText').textContent = `${m}:${s}`;
-    }
+      if (Math.random() < 0.085) spawnItem(cfg);
 
-    function flipTile(el, icon) {
-      if (flipped.length === 2 || el.classList.contains('revealed') || el.classList.contains('matched')) return;
-      el.classList.add('revealed');
-      el.textContent = icon;
-      flipped.push({ el, icon });
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        it.x -= cfg.speed;
 
-      if (flipped.length === 2) {
-        const [a, b] = flipped;
-        if (a.icon === b.icon) {
-          a.el.classList.add('matched');
-          b.el.classList.add('matched');
-          matched++;
-          document.getElementById('scoreText').textContent = matched;
-          flipped = [];
-          if (matched === 3) {
-            clearInterval(timerInterval);
-            setTimeout(showNextOffer, 450);
-          }
+        if (it.type === 'coin') {
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath(); ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#854d0e'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('₹', it.x, it.y + 1);
+        } else if (it.type === 'ring') {
+          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2); ctx.stroke();
         } else {
-          setTimeout(() => {
-            a.el.classList.remove('revealed');
-            b.el.classList.remove('revealed');
-            a.el.textContent = '❓';
-            b.el.textContent = '❓';
-            flipped = [];
-          }, 550);
+          ctx.fillStyle = '#ef4444';
+          ctx.beginPath(); ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('!', it.x, it.y + 1);
         }
+
+        const dx = it.x - (plane.x + 12);
+        const dy = it.y - plane.y;
+        if (Math.hypot(dx, dy) < it.r + 18) {
+          if (it.type === 'storm') {
+            score = Math.max(0, score - 15);
+            flashTimer = 10;
+          } else if (it.type === 'ring') {
+            score += 20;
+          } else {
+            score += 10;
+          }
+          document.getElementById('scoreText').textContent = score;
+          items.splice(i, 1);
+          if (score >= cfg.target) {
+            endFlight(true);
+            return;
+          }
+          continue;
+        }
+        if (it.x < -30) items.splice(i, 1);
+      }
+
+      ctx.save();
+      ctx.translate(plane.x, plane.y);
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(26, 0);
+      ctx.lineTo(-20, -12);
+      ctx.lineTo(-12, 0);
+      ctx.lineTo(-20, 12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#00a8e8';
+      ctx.fillRect(-6, -5, 14, 10);
+      ctx.restore();
+
+      if (flashTimer > 0) {
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.25)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        flashTimer--;
+      }
+
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function endFlight(won) {
+      gameActive = false;
+      clearInterval(timerId);
+      cancelAnimationFrame(rafId);
+      if (won) showRandomOffer();
+      else {
+        alert('Target not reached. Try again or switch mode.');
+        startGame();
       }
     }
 
-    function showNextOffer() {
-      const cfg = LEVEL_CONFIG[currentLevel] || LEVEL_CONFIG.low;
-      const products = getProducts();
-      const map = getLevelMap();
-      const selectedId = map[currentLevel] || 'auto';
+    function showRandomOffer() {
+      const cfg = MODE_CONFIG[currentMode] || MODE_CONFIG.low;
+      const pools = getPools();
+      const list = pools[currentMode] && pools[currentMode].length > 0 ? pools[currentMode] : defaultPools[currentMode];
+      const p = list[Math.floor(Math.random() * list.length)];
+      const save = Math.max(0, Number(p.mrp) - Number(p.price));
 
-      let p;
-      if (selectedId !== 'auto') {
-        p = products.find(item => item.id === selectedId) || products[0];
-      } else {
-        const key = `pe_cycle_${currentLevel}`;
-        let idx = parseInt(localStorage.getItem(key) || '0', 10);
-        if (isNaN(idx) || idx >= products.length) idx = 0;
-        p = products[idx];
-        localStorage.setItem(key, (idx + 1) % products.length);
-      }
-
-      const finalPrice =
-        currentLevel === 'hard' ? p.priceHard :
-        currentLevel === 'medium' ? p.priceMed : p.priceLow;
-
-      const save = Math.max(0, Number(p.mrp) - Number(finalPrice));
-      const suffix = currentLevel === 'hard' ? 'MAX' : currentLevel === 'medium' ? 'MED' : 'LOW';
-
-      document.getElementById('offerLevelBadge').textContent = cfg.label;
-      document.getElementById('offerImg').src = p.img;
-      document.getElementById('offerCat').textContent = p.cat;
+      document.getElementById('offerModeBadge').textContent = cfg.label;
+      document.getElementById('offerImg').src = p.img || 'https://placehold.co/400x260/0a192f/ffffff?text=Product';
+      document.getElementById('offerCat').textContent = p.cat || '';
       document.getElementById('offerBrand').textContent = p.brand || 'Brand';
       document.getElementById('offerScreenSpec').textContent = p.screen || '';
       document.getElementById('offerWarranty').textContent = p.warranty || 'Warranty';
-      document.getElementById('offerName').textContent = p.name;
-      document.getElementById('offerPrice').textContent = '₹' + Number(finalPrice).toLocaleString('en-IN');
-      document.getElementById('offerMrp').textContent = 'MRP ₹' + Number(p.mrp).toLocaleString('en-IN');
+      document.getElementById('offerName').textContent = p.name || 'Special Offer';
+      document.getElementById('offerPrice').textContent = '₹' + Number(p.price || 0).toLocaleString('en-IN');
+      document.getElementById('offerMrp').textContent = 'MRP ₹' + Number(p.mrp || 0).toLocaleString('en-IN');
       document.getElementById('offerSave').textContent = `Save ₹${save.toLocaleString('en-IN')}`;
-      document.getElementById('offerCoupon').textContent = `${p.coupon}${suffix}`;
+      document.getElementById('offerCoupon').textContent = p.coupon || 'PRAMOD';
 
       const specsUl = document.getElementById('offerSpecs');
       specsUl.innerHTML = '';
@@ -580,51 +749,107 @@
       navigator.clipboard.writeText(code).then(() => alert('Coupon copied: ' + code));
     }
 
-    let tempUploads = {};
-
     function openSettings() {
-      tempUploads = {};
+      draftPools = getPools();
       document.getElementById('ownerPinInput').value = getPin();
-      const savedUrl = localStorage.getItem('pe_qr_url') || (window.location.href.split('?')[0] + '?autoplay=1');
-      document.getElementById('qrUrlInput').value = savedUrl;
+      const baseUrl = window.location.href.split('?')[0] + '?autoplay=1';
+      const savedUrl = localStorage.getItem('pe_qr_url') || baseUrl;
+      document.getElementById('qrUrlInput').value = savedUrl.replace(/([?&])level=[^&]+(&|$)/, '$1').replace(/[?&]$/, '');
       generateQR();
+      switchPoolTab(activePoolTab);
+      document.getElementById('settingsModal').classList.add('open');
+    }
 
-      const products = getProducts();
-      const map = getLevelMap();
-
-      ['low', 'medium', 'hard'].forEach(lvl => {
-        const sel = document.getElementById(`map_${lvl}`);
-        sel.innerHTML = `<option value="auto">Auto Rotate (एक-एक करके)</option>` +
-          products.map(p => `<option value="${p.id}">${p.cat} — ${p.brand} (${p.screen || ''})</option>`).join('');
-        sel.value = map[lvl] || 'auto';
+    function syncDraftFromInputs() {
+      const list = draftPools[activePoolTab];
+      list.forEach((p, i) => {
+        const el = id => document.getElementById(`${id}_${i}`);
+        if (!el('p_name')) return;
+        p.cat = el('p_cat').value.trim();
+        p.brand = el('p_brand').value.trim();
+        p.screen = el('p_screen').value.trim();
+        p.name = el('p_name').value.trim();
+        p.warranty = el('p_warranty').value.trim();
+        p.mrp = Number(el('p_mrp').value) || 0;
+        p.price = Number(el('p_price').value) || 0;
+        p.coupon = el('p_coupon').value.trim();
+        p.specs = el('p_specs').value.trim();
+        p.img = el('p_img').value.trim();
       });
+    }
 
-      const editor = document.getElementById('productsEditor');
+    function switchPoolTab(pool) {
+      if (draftPools && document.getElementById('poolEditor').children.length > 0) {
+        syncDraftFromInputs();
+      }
+      activePoolTab = pool;
+      document.querySelectorAll('.pool-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.pool === pool);
+      });
+      renderPoolEditor();
+    }
+
+    function renderPoolEditor() {
+      const editor = document.getElementById('poolEditor');
+      const list = draftPools[activePoolTab];
       editor.innerHTML = '';
 
-      products.forEach((p, i) => {
+      list.forEach((p, i) => {
         editor.innerHTML += `
-          <div class="prod-section">
-            <h3>${i + 1}. ${p.cat}</h3>
-            <div class="field"><label>कंपनी / ब्रांड</label><input id="p_brand_${i}" value="${p.brand || ''}" /></div>
-            <div class="field"><label>स्क्रीन / साइज / स्पेसिफिकेशन टैग</label><input id="p_screen_${i}" value="${p.screen || ''}" /></div>
-            <div class="field"><label>मॉडल / प्रोडक्ट नाम</label><input id="p_name_${i}" value="${p.name}" /></div>
-            <div class="field"><label>वारंटी</label><input id="p_warranty_${i}" value="${p.warranty || ''}" /></div>
-            <div class="field"><label>MRP (₹)</label><input type="number" id="p_mrp_${i}" value="${p.mrp}" /></div>
-            <div class="price-3col">
-              <div class="field"><label>Low Price</label><input type="number" id="p_low_${i}" value="${p.priceLow}" /></div>
-              <div class="field"><label>Med Price</label><input type="number" id="p_med_${i}" value="${p.priceMed}" /></div>
-              <div class="field"><label>Hard Price</label><input type="number" id="p_hard_${i}" value="${p.priceHard}" /></div>
+          <div class="prod-card-edit">
+            <div class="prod-card-head">
+              <h3>#${i + 1} ${p.name || 'New Product'}</h3>
+              <button class="btn-danger" onclick="removeProduct(${i})">Delete</button>
             </div>
-            <div class="field"><label>Coupon Prefix</label><input id="p_coupon_${i}" value="${p.coupon}" /></div>
-            <div class="field"><label>Specs</label><input id="p_specs_${i}" value="${p.specs || ''}" /></div>
-            <div class="field"><label>Photo URL</label><input id="p_img_${i}" value="${p.img}" /></div>
-            <div class="field"><label>या फ़ोन से फोटो अपलोड करें</label><input type="file" accept="image/*" onchange="handleFileUpload(event, ${i})" /></div>
+            <div class="grid-2">
+              <div class="field"><label>Category</label><input id="p_cat_${i}" value="${p.cat || ''}" /></div>
+              <div class="field"><label>Brand</label><input id="p_brand_${i}" value="${p.brand || ''}" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Model Name</label><input id="p_name_${i}" value="${p.name || ''}" /></div>
+              <div class="field"><label>Size / Spec Tag</label><input id="p_screen_${i}" value="${p.screen || ''}" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>MRP (INR)</label><input type="number" id="p_mrp_${i}" value="${p.mrp || 0}" /></div>
+              <div class="field"><label>Offer Price (INR)</label><input type="number" id="p_price_${i}" value="${p.price || 0}" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Warranty</label><input id="p_warranty_${i}" value="${p.warranty || ''}" /></div>
+              <div class="field"><label>Coupon Code</label><input id="p_coupon_${i}" value="${p.coupon || ''}" /></div>
+            </div>
+            <div class="field"><label>Specs (comma separated)</label><input id="p_specs_${i}" value="${p.specs || ''}" /></div>
+            <div class="field"><label>Photo URL</label><input id="p_img_${i}" value="${p.img || ''}" /></div>
+            <div class="field"><label>Or Upload Photo</label><input type="file" accept="image/*" onchange="handleFileUpload(event, ${i})" /></div>
           </div>
         `;
       });
+    }
 
-      document.getElementById('settingsModal').classList.add('open');
+    function addProductToCurrentPool() {
+      syncDraftFromInputs();
+      draftPools[activePoolTab].push({
+        cat: activePoolTab === 'low' ? 'Small Item' : activePoolTab === 'medium' ? 'Mid Item' : 'Big Item',
+        brand: '',
+        screen: '',
+        warranty: '1 Year Warranty',
+        name: 'New Product',
+        mrp: 0,
+        price: 0,
+        coupon: 'PRAMOD',
+        img: 'https://placehold.co/400x260/0a192f/ffffff?text=Product',
+        specs: ''
+      });
+      renderPoolEditor();
+    }
+
+    function removeProduct(index) {
+      syncDraftFromInputs();
+      if (draftPools[activePoolTab].length <= 1) {
+        alert('Keep at least 1 product in this level.');
+        return;
+      }
+      draftPools[activePoolTab].splice(index, 1);
+      renderPoolEditor();
     }
 
     function handleFileUpload(event, index) {
@@ -632,7 +857,7 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        tempUploads[index] = reader.result;
+        draftPools[activePoolTab][index].img = reader.result;
         document.getElementById(`p_img_${index}`).value = reader.result;
       };
       reader.readAsDataURL(file);
@@ -641,34 +866,13 @@
     function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
 
     function saveSettings() {
+      syncDraftFromInputs();
       const newPin = document.getElementById('ownerPinInput').value.trim();
-      if (newPin.length < 4) return alert('PIN कम से कम 4 अंकों का रखें।');
+      if (newPin.length < 4) return alert('PIN must be at least 4 digits.');
       localStorage.setItem('pe_owner_pin', newPin);
-
-      const levelMap = {
-        low: document.getElementById('map_low').value,
-        medium: document.getElementById('map_medium').value,
-        hard: document.getElementById('map_hard').value
-      };
-      localStorage.setItem('pe_level_map_v1', JSON.stringify(levelMap));
-
-      const products = getProducts();
-      products.forEach((p, i) => {
-        p.brand = document.getElementById(`p_brand_${i}`).value.trim();
-        p.screen = document.getElementById(`p_screen_${i}`).value.trim();
-        p.name = document.getElementById(`p_name_${i}`).value.trim();
-        p.warranty = document.getElementById(`p_warranty_${i}`).value.trim();
-        p.mrp = Number(document.getElementById(`p_mrp_${i}`).value);
-        p.priceLow = Number(document.getElementById(`p_low_${i}`).value);
-        p.priceMed = Number(document.getElementById(`p_med_${i}`).value);
-        p.priceHard = Number(document.getElementById(`p_hard_${i}`).value);
-        p.coupon = document.getElementById(`p_coupon_${i}`).value.trim();
-        p.specs = document.getElementById(`p_specs_${i}`).value.trim();
-        p.img = tempUploads[i] || document.getElementById(`p_img_${i}`).value.trim();
-      });
-      localStorage.setItem('pe_products_v4', JSON.stringify(products));
+      localStorage.setItem('pe_level_pools_v1', JSON.stringify(draftPools));
       localStorage.setItem('pe_qr_url', document.getElementById('qrUrlInput').value.trim());
-      alert('Settings saved!');
+      alert('All level-wise products & settings saved!');
       closeSettings();
     }
 
@@ -681,7 +885,7 @@
 
     function downloadQR() {
       const canvas = document.querySelector('#qrcode canvas');
-      if (!canvas) return alert('QR code generate karein pehle.');
+      if (!canvas) return alert('Generate QR first.');
       const a = document.createElement('a');
       a.href = canvas.toDataURL('image/png');
       a.download = 'pramod-electronic-qr.png';
@@ -690,8 +894,8 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       const params = new URLSearchParams(window.location.search);
-      const lvl = params.get('level');
-      if (lvl && LEVEL_CONFIG[lvl]) selectLevel(lvl);
+      const mode = params.get('mode') || params.get('level');
+      setMode(MODE_CONFIG[mode] ? mode : 'low');
       if (params.get('autoplay') === '1') startGame();
     });
   </script>
